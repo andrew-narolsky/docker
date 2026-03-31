@@ -6,7 +6,6 @@ services:
         build:
             context: ./workspace
             args:
-                - APP_ENV=${APP_ENV}
                 - USER_ID=${WORKSPACE_PUID}
                 - GROUP_ID=${WORKSPACE_PGID}
         restart: unless-stopped
@@ -22,8 +21,6 @@ services:
             - 8.8.4.4
             - 8.8.8.8
         tty: true
-        environment:
-            - PHP_IDE_CONFIG=${PHP_IDE_CONFIG}
         networks:
             - app-network
 

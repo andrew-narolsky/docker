@@ -1,6 +1,5 @@
 FROM php:8.3-fpm
 
-ARG APP_ENV=prod
 ARG USER_ID=1000
 ARG GROUP_ID=1000
 
@@ -61,10 +60,6 @@ RUN pecl install redis \
 RUN pecl install memcached \
     && docker-php-ext-enable memcached
 
-# Xdebug
-RUN pecl install xdebug-3.3.2 \
-    && docker-php-ext-enable xdebug
-
 # Imagick
 RUN pecl install imagick-3.7.0 || true \
     && docker-php-ext-enable imagick || true \
@@ -102,14 +97,6 @@ USER root
 # PHP configs (dev / prod)
 # --------------------------------------------------
 COPY ./opcache.ini /usr/local/etc/php/conf.d/opcache.ini
-COPY ./xdebug.ini /usr/local/etc/php/conf.d/xdebug.ini
-
-RUN if [ "$APP_ENV" = "dev" ]; then \
-    docker-php-ext-enable xdebug && \
-    rm -f /usr/local/etc/php/conf.d/opcache.ini ; \
-else \
-    rm -f /usr/local/etc/php/conf.d/xdebug.ini ; \
-fi
 
 # --------------------------------------------------
 # PHP-FPM config
