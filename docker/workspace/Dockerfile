@@ -62,7 +62,7 @@ RUN pecl install memcached \
 
 # Imagick
 RUN pecl install imagick-3.7.0 || true \
-    && docker-php-ext-enable imagick || true \
+    && docker-php-ext-enable imagick || true
 
 # --------------------------------------------------
 # Composer (multi-stage)
