@@ -1,0 +1,6 @@
+/.idea
+/data
+/letsencrypt
+/docker/logs
+.env
+.DS_Store
